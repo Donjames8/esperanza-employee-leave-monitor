@@ -1,0 +1,98 @@
+<section class="view" id="leave">
+  <div class="heading">
+    <div>
+      <div class="eyebrow">EMPLOYEE LEAVE MONITORING</div>
+      <h1>Leave balances &amp; history</h1>
+      <p class="sub">View annual entitlements, approved usage, scheduled leave, eligibility, and compliance in one place.</p>
+    </div>
+  </div>
+
+  <div id="leaveAdminOverview">
+  <div class="leave-filterbar" id="leaveFilterBar">
+    <div class="field" id="leaveEmployeeFilterField" hidden>
+      <label for="leaveEmployeeFilter">Employee</label>
+      <select id="leaveEmployeeFilter"><option value="">All employees</option></select>
+    </div>
+    <div class="field">
+      <label for="leaveTypeFilter">Leave type</label>
+      <select id="leaveTypeFilter"><option value="">All leave types</option></select>
+    </div>
+    <div class="field">
+      <label for="leaveYearFilter">Year</label>
+      <input type="number" id="leaveYearFilter" min="2000" max="2200" step="1">
+    </div>
+    <div class="field">
+      <label for="leaveSort">Sort balances</label>
+      <select id="leaveSort">
+        <option value="employee">Employee A–Z</option>
+        <option value="type">Leave type A–Z</option>
+        <option value="remaining-desc">Remaining balance, high to low</option>
+        <option value="used-desc">Days used, high to low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards leave-metrics">
+    <div class="card"><div class="stat-top">Annual entitlement <span class="icon">✦</span></div><div class="value" id="leaveEntitledTotal">0 <span class="unit">days</span></div><div class="caption" id="leaveEntitledCaption">Configured for the selected view</div></div>
+    <div class="card"><div class="stat-top">Days used <span class="icon">◷</span></div><div class="value" id="leaveUsedTotal">0 <span class="unit">days</span></div><div class="caption" id="leaveUsedCaption">Approved actual leave</div></div>
+    <div class="card"><div class="stat-top">Remaining balance <span class="icon">⚖️</span></div><div class="value" id="leaveRemainingTotal">0 <span class="unit">days</span></div><div class="caption" id="leaveRemainingCaption">Approved and reserved leave deducted</div></div>
+    <div class="card"><div class="stat-top">Pending requests <span class="icon">⌛</span></div><div class="value" id="leavePendingCount">0</div><div class="caption">Awaiting administrator review</div></div>
+  </div>
+  <p class="leave-policy-note">Entitlements other than Wellness Leave must be configured for each employee and year using current HR/DepEd policy. Solo Parent and Special Privilege Leave are unavailable until an administrator verifies eligibility.</p>
+  </div>
+
+  <div class="panel" id="legacyCreditsPanel">
+    <div class="panelhead"><div><h2>Existing CTO / DSO credits</h2><small>Legacy records and uploaded documents remain intact and are included in this unified view.</small></div><span class="badge" id="legacyRecordCount">0 records</span></div>
+    <div class="tablewrap"><table class="leave-table"><caption class="visually-hidden">Existing CTO / DSO credits</caption><thead><tr><th scope="col">EMPLOYEE</th><th scope="col">CTO / DSO RECORD</th><th scope="col">DATES</th><th scope="col">VALIDITY</th><th scope="col">AWARDED</th><th scope="col">USED</th><th scope="col">REMAINING</th><th scope="col">DOCUMENT</th></tr></thead><tbody id="legacyRecordsRows"></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="panelhead"><div><h2>Annual employee leave balances</h2><small id="leaveBalanceSummary">Select a year to review balances.</small></div><div class="leave-row-actions"><span class="badge" id="leaveBalanceCount">0 balances</span><button type="button" class="btn secondary" id="exportLeaveSummary">Download annual summary</button></div></div>
+    <div class="tablewrap"><table class="leave-table">
+      <caption class="visually-hidden">Annual employee leave balances</caption>
+      <thead><tr><th scope="col">EMPLOYEE</th><th scope="col">LEAVE TYPE</th><th scope="col">ANNUAL ENTITLEMENT</th><th scope="col">USED</th><th scope="col">SCHEDULED</th><th scope="col">REMAINING</th><th scope="col">ELIGIBILITY / COMPLIANCE</th><th scope="col" id="allocationActionHead" hidden>ACTION</th></tr></thead>
+      <tbody id="leaveBalancesRows"></tbody>
+    </table></div>
+  </div>
+
+  <div class="leave-admin-panels" id="leaveAdminPanels" hidden>
+    <div class="panel">
+      <div class="panelhead"><div><h2>Configure employee entitlement</h2><small>Set the annual credit, eligibility, evidence, and forced-leave compliance for one employee.</small></div></div>
+      <form id="leaveAllocationForm" class="formgrid leave-form">
+        <input type="hidden" name="allocationId">
+        <div class="field"><label for="allocationEmployee">Employee *</label><select required name="employeeId" id="allocationEmployee"></select></div>
+        <div class="field"><label for="allocationType">Leave type *</label><select required name="leaveTypeId" id="allocationType"></select></div>
+        <div class="field"><label for="allocationYear">Year *</label><input required type="number" name="year" id="allocationYear" min="2000" max="2200"></div>
+        <div class="field"><label for="allocationEntitlement">Annual entitlement (days) *</label><input required type="number" name="entitlement" id="allocationEntitlement" min="0" step="0.25"></div>
+        <div class="field full eligibility-settings" id="eligibilitySettings" hidden>
+          <label class="checkline" for="allocationEligible"><input type="checkbox" name="eligible" id="allocationEligible"> Employee is eligible</label>
+          <label class="checkline" for="allocationVerified"><input type="checkbox" name="eligibilityVerified" id="allocationVerified"> Eligibility verified by administrator</label>
+          <label for="supportingDocument">Supporting eligibility document</label>
+          <input type="file" name="supportingDocument" id="supportingDocument" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="supportingDocumentHelp">
+          <span class="help" id="supportingDocumentHelp" aria-live="polite">A document is required to support verification.</span>
+        </div>
+        <div class="field forced-settings" id="forcedSettings" hidden><label class="checkline" for="allocationExempt"><input type="checkbox" name="exempt" id="allocationExempt"> Exempt from mandatory/forced leave requirement</label></div>
+        <div class="field forced-settings" id="forcedMinimumField" hidden><label for="mandatoryDays">Mandatory leave minimum (days)</label><input type="number" name="mandatoryDays" id="mandatoryDays" min="0" step="0.25" value="0"></div>
+        <div class="field forced-settings" id="forcedDeadlineField" hidden><label for="forcedDeadline">Compliance deadline</label><input type="date" name="deadline" id="forcedDeadline"></div>
+        <div class="field full forced-settings" id="exemptionReasonField" hidden><label for="exemptionReason">Exemption / special circumstances</label><input name="exemptionReason" id="exemptionReason" maxlength="500" placeholder="Record the policy basis or reason"></div>
+        <div class="field full leave-form-actions"><button class="btn primary" id="saveAllocationButton">Save annual entitlement</button><button type="button" class="btn secondary" id="resetAllocationButton">Clear</button></div>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="panelhead"><div><h2>Manage other leave types</h2><small>Add policy-specific types without changing existing records.</small></div></div>
+      <form id="leaveTypeForm" class="formgrid leave-form">
+        <div class="field"><label for="newLeaveCode">Code *</label><input required name="code" id="newLeaveCode" maxlength="24" placeholder="e.g. BEREAVEMENT"></div>
+        <div class="field"><label for="newLeaveName">Leave type name *</label><input required name="name" id="newLeaveName" maxlength="100" placeholder="Other applicable leave"></div>
+        <div class="field full"><label for="newLeaveDescription">Policy notes</label><input name="description" id="newLeaveDescription" maxlength="500" placeholder="Eligibility or policy notes"></div>
+        <div class="field full"><label class="checkline" for="newLeaveEligibility"><input type="checkbox" name="eligibilityRequired" id="newLeaveEligibility"> Require verified eligibility before use</label></div>
+        <div class="field full"><button class="btn primary">Add leave type</button></div>
+      </form>
+      <div class="tablewrap"><table><caption class="visually-hidden">Configured leave types</caption><thead><tr><th scope="col">CODE</th><th scope="col">LEAVE TYPE</th><th scope="col">ELIGIBILITY RULE</th><th scope="col">STATUS</th><th scope="col">ACTION</th></tr></thead><tbody id="leaveTypesRows"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="panel" id="leaveAuditPanel" hidden>
+    <div class="panelhead"><div><h2>Leave change audit</h2><small>Recent allocation, policy, approval, and transaction changes.</small></div></div>
+    <div class="tablewrap"><table><caption class="visually-hidden">Leave change audit history</caption><thead><tr><th scope="col">DATE</th><th scope="col">ACTOR</th><th scope="col">RECORD</th><th scope="col">CHANGE</th><th scope="col">DETAILS</th></tr></thead><tbody id="leaveAuditRows"></tbody></table></div>
+  </div>
+</section>

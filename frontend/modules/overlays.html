@@ -1,0 +1,86 @@
+    <dialog class="modalback" id="uploadModal" aria-labelledby="uploadModalTitle" aria-describedby="uploadModalDescription">
+        <form class="modal" id="uploadForm" autocomplete="off"><button type="button" class="modal-close" aria-label="Close upload form"
+                onclick="closeModals()">×</button>
+            <h2 id="uploadModalTitle">Upload CTO / DSO</h2>
+            <p id="uploadModalDescription">Add the CTO / DSO document and original days to track the available balance.</p>
+            <div class="formgrid">
+                <div class="field full" id="recordOwnerField" hidden><label for="recordOwnerSearch">Employee account <span
+                            class="required-mark">*</span></label><div class="searchable-select" id="recordOwnerPicker">
+                        <input type="text" id="recordOwnerSearch" role="combobox" aria-autocomplete="list"
+                            aria-controls="recordOwnerOptions" aria-expanded="false" autocomplete="off"
+                            placeholder="Search employee name" aria-describedby="recordOwnerHelp"><button type="button" class="searchable-select-toggle"
+                            id="recordOwnerToggle" aria-label="Show employee accounts" aria-expanded="false">▾</button>
+                        <div class="searchable-select-menu" id="recordOwnerOptions" role="listbox" hidden></div>
+                    </div><select name="ownerId" id="recordOwner" style="display:none" aria-hidden="true"></select><span
+                        class="help" id="recordOwnerHelp" aria-live="polite">Type any part of a first, middle, or last name, then select the employee account.</span></div>
+                <div class="field"><label for="recordEmployee">Employee name</label><input required readonly
+                        id="recordEmployee" name="employee" placeholder="Filled from the signed-in account"></div>
+                <div class="field"><label for="recordReference">CTO / DSO No. <span class="required-mark">*</span></label><input required
+                        id="recordReference" name="recordReference" autocomplete="off"
+                        placeholder="Example: DSO/CTO NO. 001 S. 2026"></div>
+                <div class="field full"><span class="field-label">CTO / DSO date range <span class="required-mark">*</span></span>
+                    <div class="date-range">
+                        <div><label for="recordStartDate">Start date <span class="required-mark">*</span></label><input
+                                required type="date" name="date" id="recordStartDate"></div>
+                        <div><label for="recordEndDate">End date (optional)</label><input type="date" name="dateEnd"
+                                id="recordEndDate"></div>
+                    </div><span class="help">For Non-teaching personnel, validity is one year from the CTO / DSO start
+                        date.</span>
+                </div>
+                <div class="field"><label for="recordDays">Days awarded <span class="required-mark">*</span></label><input required
+                        type="number" id="recordDays" name="DSOs" min="0.25" step="0.25" placeholder="Example: 1"></div>
+                <div class="field full"><label for="recordFile">CTO / DSO document (PDF or image) <span
+                            class="required-mark">*</span></label><input required type="file" id="recordFile" name="file"
+                        accept=".pdf,image/*"><span class="help" id="attachmentHelp">Required · PDF or image attachment
+                        · Maximum 30 MB.</span></div>
+                <div class="field full"><label for="recordNote">Additional details</label><input id="recordNote" name="note"
+                        placeholder="Office, source, or other details"></div>
+            </div>
+            <div class="modalfoot"><button type="button" class="btn secondary"
+                    onclick="closeModals()">Cancel</button><button class="btn primary">Save Record</button></div>
+        </form>
+    </dialog>
+    <dialog class="modalback" id="useModal" aria-labelledby="useModalTitle" aria-describedby="useModalDescription">
+        <form class="modal" id="useForm"><button type="button" class="modal-close" aria-label="Close usage form"
+                onclick="closeModals()">×</button>
+            <h2 id="useModalTitle">Record CTO / DSO Usage</h2>
+            <p id="useModalDescription">Days used will be deducted from the remaining CTO / DSO balance immediately.</p>
+            <div class="formgrid">
+                <div class="field full" id="usageEmployeeField" hidden><label for="usageEmployeeSearch">Employee account <span
+                            class="required-mark">*</span></label><div class="searchable-select" id="usageEmployeePicker">
+                        <input type="text" id="usageEmployeeSearch" role="combobox" aria-autocomplete="list"
+                            aria-controls="usageEmployeeOptions" aria-expanded="false" autocomplete="off"
+                            placeholder="Search employee name" aria-describedby="usageEmployeeHelp"><button type="button" class="searchable-select-toggle"
+                            id="usageEmployeeToggle" aria-label="Show employees" aria-expanded="false">▾</button>
+                        <div class="searchable-select-menu" id="usageEmployeeOptions" role="listbox" hidden></div>
+                    </div><select id="usageEmployee" name="employeeAccount" style="display:none"
+                        aria-hidden="true"></select><span class="help" id="usageEmployeeHelp" aria-live="polite">Type any part of a first, middle, or last name to find an employee.</span>
+                </div>
+                <div class="field full"><label for="recordSearch">Type or select CTO / DSO No. <span
+                            class="required-mark">*</span></label><div class="searchable-select" id="recordPicker">
+                        <input required type="text" id="recordSearch" role="combobox" aria-autocomplete="list"
+                            aria-controls="recordOptions" aria-expanded="false" autocomplete="off"
+                            placeholder="Search CTO / DSO number or employee" aria-describedby="recordSearchHelp"><button type="button"
+                            class="searchable-select-toggle" id="recordToggle" aria-label="Show CTO / DSO records"
+                            aria-expanded="false">▾</button><div class="searchable-select-menu" id="recordOptions"
+                            role="listbox" hidden></div>
+                    </div><select name="record" id="recordSelect" style="display:none"
+                        aria-hidden="true"></select><span class="help" id="recordSearchHelp" aria-live="polite">Type any part of a CTO / DSO number or employee name, then select a matching record.</span></div>
+                <div class="field full"><span class="field-label">Usage date range <span class="required-mark">*</span></span>
+                    <div class="date-range">
+                        <div><label for="usageStartDate">Start date <span class="required-mark">*</span></label><input
+                                required type="date" name="date" id="usageStartDate"></div>
+                        <div><label for="usageEndDate">End date <span class="required-mark">*</span></label><input
+                                required type="date" name="dateEnd" id="usageEndDate"></div>
+                    </div><span class="help" id="usageDateHelp">Select a CTO / DSO record to see its allowed date range.</span>
+                </div>
+                <div class="field"><label for="usageDays">Days to use <span class="required-mark">*</span></label><input required
+                        type="number" id="usageDays" name="DSOs" min="0.25" step="0.25" placeholder="Example: 1"></div>
+                <div class="field full"><label for="usageReason">Reason or details</label><input id="usageReason" name="reason"
+                        placeholder="Example: Personal appointment"></div>
+            </div>
+            <div class="modalfoot"><button type="button" class="btn secondary"
+                    onclick="closeModals()">Cancel</button><button class="btn primary">Deduct Days</button></div>
+        </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>

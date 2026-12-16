@@ -1,0 +1,915 @@
+/* Shared tokens and application shell, dashboard, module and modal styles. */
+:root {
+            --navy: #123b70;
+            --green: #00698f;
+            --mint: #e6f6fc;
+            --cream: #f5faff;
+            --ink: #1c3248;
+            --muted: #566b7a;
+            --line: #dce7ed
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font: 15px/1.5 "Segoe UI", Arial, sans-serif
+        }
+
+        button,
+        input,
+        select {
+            font: inherit
+        }
+
+        .shell {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .side {
+            width: 240px;
+            background: var(--navy);
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 4px 8px 32px
+        }
+
+        .seal {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: #edf8fc;
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 15px
+        }
+
+        .brand small {
+            color: #c2dce9;
+            font-size: 11px
+        }
+
+        .navlabel {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            color: #a9cce0;
+            padding: 4px 10px 10px
+        }
+
+        .nav {
+            display: block;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            font: inherit;
+            padding: 11px 12px;
+            margin: 2px 0;
+            border-radius: 9px;
+            color: #deeff8;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .nav[hidden] { display: none; }
+
+        .nav.active,
+        .nav:hover {
+            background: #235b91;
+            color: white
+        }
+
+        .nav span:first-child {
+            display: inline-block;
+            width: 25px
+        }
+
+        .sidefoot {
+            margin-top: auto;
+            border-top: 1px solid #355e84;
+            padding: 17px 8px 0;
+            color: #c2dce9;
+            font-size: 12px
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0
+        }
+
+        .topbar {
+            height: 66px;
+            background: white;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px
+        }
+
+        .crumb {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .office {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 700;
+            background: var(--mint);
+            padding: 7px 12px;
+            border-radius: 30px
+        }
+
+        .content {
+            max-width: 1300px;
+            margin: auto;
+            padding: 32px 38px
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-weight: 750;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .heading h1 {
+            margin: 4px 0;
+            font-size: 28px;
+            letter-spacing: -.7px
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--green);
+            color: white
+        }
+
+        .primary:hover {
+            background: #0676a8
+        }
+
+        .primary:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .secondary {
+            background: white;
+            border: 1px solid var(--line);
+            color: var(--ink)
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .icon {
+            width: 33px;
+            height: 33px;
+            border-radius: 10px;
+            background: var(--mint);
+            display: grid;
+            place-items: center;
+            color: var(--green)
+        }
+
+        .value {
+            font-size: 27px;
+            font-weight: 760;
+            letter-spacing: -.7px;
+            margin-top: 13px
+        }
+
+        .unit {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        .caption {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden
+        }
+
+        .panelhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .panelhead h2 {
+            font-size: 16px;
+            margin: 0
+        }
+
+        .dashboard-usage-tools { display: flex; align-items: center; gap: 10px; }
+        .dashboard-usage-tools label { color: var(--muted); font-size: 11px; font-weight: 700; }
+        .dashboard-sort-select { min-height: 34px; min-width: 150px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; }
+
+        .registry-filters {
+            display: grid;
+            grid-template-columns: minmax(220px, 1.4fr) minmax(220px, 1fr) minmax(210px, 1fr);
+            gap: 14px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .registry-filters[hidden] { display: none; }
+
+        .leave-filterbar {
+            display: grid;
+            grid-template-columns: minmax(220px, 1.4fr) minmax(190px, 1fr) minmax(120px, .55fr) minmax(220px, 1.1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+            padding: 16px 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .leave-filterbar[hidden], .leave-admin-panels[hidden], #leaveAuditPanel[hidden], #leaveAdminOverview[hidden] { display: none !important; }
+        .leave-filterbar .field { min-width: 0; }
+        .leave-filterbar .field[hidden] { display: none !important; }
+        .leave-filterbar:not(.admin-filter) { grid-template-columns: minmax(220px, 1.4fr) minmax(140px, 1fr) minmax(220px, .55fr); }
+        .leave-filterbar label, .leave-form .field > label:not(.checkline) {
+            display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 700;
+        }
+        .leave-filterbar input, .leave-filterbar select, .leave-form input:not([type="checkbox"]), .leave-form select {
+            width: 100%; min-width: 0; min-height: 40px; padding: 8px 11px; border: 1px solid var(--line);
+            border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 13px;
+        }
+        .leave-filterbar input:focus, .leave-filterbar select:focus, .leave-form input:focus, .leave-form select:focus {
+            border-color: var(--green); outline: 3px solid var(--green);
+        }
+        .leave-metrics { margin-bottom: 16px; }
+        .leave-policy-note { margin: 0 0 18px; padding: 10px 13px; border-left: 3px solid var(--green); background: #eaf6fb; color: #526c80; font-size: 12px; }
+        .panelhead small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+        .leave-table { min-width: 1000px; }
+        .leave-table td { vertical-align: middle; }
+        .leave-table .eligibility-status { min-width: 145px; }
+        .leave-admin-panels { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, .9fr); gap: 18px; }
+        .leave-admin-panels .panel { min-width: 0; }
+        .leave-form { padding: 18px 20px; }
+        .leave-form [hidden] { display: none !important; }
+        .leave-form .field { min-width: 0; }
+        .leave-form .field.full { grid-column: 1 / -1; }
+        .leave-form .checkline { display: flex; align-items: center; gap: 8px; margin: 2px 0 10px; color: var(--ink); font-size: 12px; font-weight: 600; }
+        .leave-form .checkline input { width: 16px; min-height: 16px; margin: 0; accent-color: var(--green); }
+        .leave-form .help { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+        .leave-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+        .leave-form-actions .btn { min-height: 40px; }
+        .leave-history-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 0 20px 14px; }
+        .leave-history-filters > div { display: grid; gap: 4px; }
+        .leave-history-filters label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+        .leave-history-filters input, .leave-history-filters select { min-height: 34px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
+        .leave-status-approved { color: #087443; }
+        .leave-status-pending { color: #976300; }
+        .leave-status-rejected, .leave-status-cancelled { color: #a12424; }
+        .leave-row-actions { display: flex; flex-wrap: wrap; gap: 3px; }
+        .leave-row-actions .action { white-space: nowrap; }
+        .leave-row-actions .action.reject { color: #a12424; }
+        .leave-year-warning { color: #a15a00; font-size: 11px; }
+
+        .dashboard-personnel-filter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin: -4px 0 18px;
+            padding: 14px 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .dashboard-personnel-filter[hidden] { display: none; }
+
+        .dashboard-personnel-filter label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .dashboard-personnel-filter .help { display: block; margin: 0; }
+
+        .dashboard-personnel-filter select {
+            width: min(360px, 45%);
+            min-width: 220px;
+            height: 40px;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .dashboard-personnel-filter select:focus {
+            border-color: var(--green);
+            outline: 3px solid var(--green);
+        }
+
+        .registry-filter-field { min-width: 0; }
+
+        .registry-filter-field label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .registry-filter-field input,
+        .registry-filter-field select {
+            width: 100%;
+            min-width: 0;
+            height: 40px;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .registry-filter-field input:focus,
+        .registry-filter-field select:focus {
+            border-color: var(--green);
+            outline: 3px solid var(--green);
+        }
+
+        @media (max-width: 760px) {
+            .registry-filters { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+            .leave-filterbar { grid-template-columns: 1fr 1fr; }
+            .leave-admin-panels { grid-template-columns: 1fr; }
+            .dashboard-personnel-filter { align-items: stretch; flex-direction: column; gap: 12px; }
+            .dashboard-personnel-filter select { width: 100%; min-width: 0; }
+            .dashboard-usage-tools { flex-wrap: wrap; justify-content: flex-end; }
+        }
+
+        @media (max-width: 520px) {
+            .leave-filterbar { grid-template-columns: 1fr; }
+            .leave-form { padding: 15px; }
+            .leave-form .field:not(.full) { grid-column: 1 / -1; }
+        }
+
+        .tablewrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 690px
+        }
+
+        th {
+            text-align: left;
+            font-size: 10px;
+            letter-spacing: .8px;
+            color: var(--muted);
+            font-weight: 700;
+            padding: 12px 18px;
+            background: #fafdff
+        }
+
+        td {
+            padding: 14px 18px;
+            border-top: 1px solid #e9f1f6;
+            font-size: 13px
+        }
+
+        td b {
+            font-size: 13px
+        }
+
+        .badge {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 4px 9px;
+            background: var(--mint);
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 750
+        }
+
+        .badge.used {
+            background: #eef3f6;
+            color: var(--muted)
+        }
+
+        .action {
+            border: 0;
+            background: none;
+            color: var(--green);
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .empty {
+            text-align: center;
+            padding: 34px;
+            color: var(--muted)
+        }
+
+        .empty strong {
+            display: block;
+            color: var(--ink);
+            margin-bottom: 5px
+        }
+
+        .view {
+            display: none
+        }
+
+        .view.active {
+            display: block
+        }
+
+        .modalback {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            border: 0;
+            color: inherit;
+            background: transparent;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 5
+        }
+
+        .modalback[open] {
+            display: flex
+        }
+
+        .modalback::backdrop { background: #10284488; }
+
+        .modal {
+            position: relative;
+            background: white;
+            border-radius: 14px;
+            width: min(520px, 100%);
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 20px 60px #10284433
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 15px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer
+        }
+
+        .modal-close:hover {
+            background: #eef6fa;
+            color: #1c3248
+        }
+
+        .modal h2 {
+            margin: 0 0 4px;
+            font-size: 20px
+        }
+
+        .modal p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        #usageEmployeeField[hidden] {
+            display: none
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #526c80
+        }
+
+        .field-label { font-size: 11px; font-weight: 700; color: #526c80; }
+
+        .field input,
+        .field select {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 10px;
+            background: white;
+            min-width: 0
+        }
+
+        .help {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .modalfoot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 20px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--navy);
+            color: white;
+            padding: 12px 17px;
+            border-radius: 9px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: .2s;
+            pointer-events: none
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        @media(max-width:900px) {
+            .side {
+                width: 190px
+            }
+
+            .content {
+                padding: 26px 22px
+            }
+
+            .topbar {
+                padding: 0 22px
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:620px) {
+            .side {
+                width: 58px;
+                padding: 18px 8px
+            }
+
+            .brand {
+                padding: 0 1px 25px
+            }
+
+            .brandtext,
+            .navlabel,
+            .navtext,
+            .sidefoot {
+                display: none
+            }
+
+            .nav {
+                padding: 12px 10px;
+                text-align: center
+            }
+
+            .nav span:first-child {
+                width: auto
+            }
+
+            .content {
+                padding: 22px 14px
+            }
+
+            .topbar {
+                padding: 0 14px
+            }
+
+            .heading {
+                gap: 10px;
+                flex-direction: column
+            }
+
+            .heading h1 {
+                font-size: 24px
+            }
+
+            .cards {
+                gap: 9px
+            }
+
+            .card {
+                padding: 13px
+            }
+
+            .value {
+                font-size: 23px
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+        }
+
+        .document-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+            max-width: 260px
+        }
+
+        .document-name {
+            font-size: 12px;
+            color: var(--muted);
+            overflow-wrap: anywhere
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border: 1px solid #b9d8e9;
+            border-radius: 7px;
+            background: #eaf7fd;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .download-btn:hover {
+            background: #d9f0fb;
+            border-color: #78bfdc
+        }
+
+
+/* Full-width desktop layout for 1920 × 1080 and larger displays. */
+@media (min-width: 1600px) {
+  #appShell .side { width: 260px; flex: 0 0 260px; padding: 28px 20px; }
+  #appShell .topbar { height: 72px; padding: 0 42px; }
+  #appShell .content { width: 100%; max-width: 1840px; margin: 0 auto; padding: 42px 48px; }
+  #appShell .heading { margin-bottom: 28px; }
+  #appShell .cards { gap: 20px; margin-bottom: 26px; }
+  #appShell .card { padding: 22px; }
+  #appShell .panel { margin-bottom: 24px; }
+  #appShell .panelhead { padding: 18px 22px; }
+  #appShell th, #appShell td { padding: 14px 18px; }
+  #appShell .view { min-width: 0; }
+}
+@media (min-width: 1600px) and (max-height: 900px) {
+  #appShell .content { padding-top: 24px; padding-bottom: 24px; }
+  #appShell .heading { margin-bottom: 18px; }
+  #appShell .cards { gap: 14px; margin-bottom: 18px; }
+  #appShell .card { padding: 17px; }
+  #appShell .panel { margin-bottom: 16px; }
+}
+
+/* Prevent any legacy theme or inline rule from placing the school seal behind the tracker. */
+body, #appShell, #appShell .main, #appShell .content, #appShell .view {
+  background-image: none !important;
+}
+
+/* Keep the dashboard surfaces opaque so no inherited or legacy backdrop can show through. */
+body { background: var(--cream) !important; }
+#appShell { background: var(--cream) !important; background-image: none !important; }
+#appShell .main, #appShell .content, #appShell .view {
+  background-color: var(--cream) !important;
+  background-image: none !important;
+}
+#appShell::before, #appShell::after,
+#appShell .main::before, #appShell .main::after,
+#appShell .content::before, #appShell .content::after {
+  background-image: none !important;
+}
+
+/* Only expose account administration in the sidebar to authenticated admins. */
+#appShell .nav.admin-only { display: none !important; }
+#appShell .nav.admin-only.visible { display: block !important; }
+
+/* Destructive actions are visually distinct from routine account controls. */
+#appShell .action.delete-btn { color: #c62828 !important; }
+#appShell .action.delete-btn:hover { color: #9f1d1d !important; text-decoration: underline; }
+
+/* Consistent hover feedback for controls across the application. */
+#appShell .btn,
+#appShell .action,
+#appShell .logout,
+#appShell .nav {
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+#appShell button { cursor: pointer; }
+#appShell .btn:hover:not(:disabled) {
+  filter: brightness(.92);
+  box-shadow: 0 3px 10px #123b7026;
+}
+#appShell .btn:active:not(:disabled) { transform: translateY(1px); }
+#appShell .secondary:hover { background: #eaf4fa; border-color: #9fc8dc; color: var(--navy); }
+#appShell .action { border-radius: 5px; padding: 5px 7px; }
+#appShell .action:hover { background: #e6f6fc; color: #056b97; text-decoration: underline; }
+#appShell .action.delete-btn:hover { color: #fff !important; background: #c62828; text-decoration: none; }
+#appShell .logout {
+  border: 1px solid #c7d9e5; border-radius: 7px; padding: 7px 11px;
+  color: var(--navy); background: #fff; font-weight: 650; cursor: pointer;
+}
+#appShell .logout:hover { color: #fff; background: var(--navy); border-color: var(--navy); }
+#appShell .nav:hover { background: #2b6598; color: #fff; }
+#loginScreen .btn, #loginScreen .action { transition: color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+#loginScreen .btn:hover { filter: brightness(.92); box-shadow: 0 3px 10px #123b7026; }
+#loginScreen .action:hover { color: var(--auth-navy); text-decoration: underline; }
+
+/* School identity mark: contained in the brand row, never used as a backdrop. */
+#appShell .brand .seal {
+  flex: 0 0 40px; overflow: hidden; padding: 3px; border-radius: 50%; background: #fff;
+}
+#appShell .brand .seal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Align the account controls close to the viewport's right edge. */
+@media (min-width: 901px) {
+  #appShell .topbar { padding-right: 12px !important; }
+}
+
+/* Read-only record fields are visibly muted and remain clearly legible. */
+#uploadForm .field input[readonly] {
+  color: #687789;
+  background-color: #eef2f5;
+  border-color: #d6e0e7;
+  cursor: not-allowed;
+}
+#uploadForm .field input[readonly]:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+  border-color: #d6e0e7;
+}
+#uploadForm #recordOwnerField[hidden] { display: none !important; }
+
+/* Keep the CTO / DSO start and end date controls in one aligned row. */
+#uploadForm .date-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+}
+#uploadForm .date-range > div { min-width: 0; }
+#useForm .date-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; width: 100%; }
+#useForm .date-range > div { min-width: 0; }
+#useForm .date-range label { display: block; margin: 0 0 5px; color: #526c80; font-size: 11px; font-weight: 700; }
+#useForm .date-range input { display: block; width: 100%; min-width: 0; }
+#uploadForm .date-range label {
+  display: block;
+  margin: 0 0 5px;
+  color: #526c80;
+  font-size: 11px;
+  font-weight: 700;
+}
+#uploadForm .date-range input { display: block; width: 100%; min-width: 0; }
+@media (max-width: 520px) {
+  #uploadForm .date-range { grid-template-columns: 1fr; }
+  #useForm .date-range { grid-template-columns: 1fr; }
+}
+
+/* Searchable employee dropdown in the admin usage form. */
+.searchable-select { position: relative; width: 100%; min-width: 0; }
+.searchable-select > input { display: block; width: 100%; min-width: 0; padding-right: 46px; }
+.searchable-select > input[aria-expanded="true"] { border-color: var(--green); border-radius: 8px 8px 0 0; }
+.searchable-select .searchable-select-toggle {
+  position: absolute; top: 1px; right: 1px; height: calc(100% - 2px); width: 42px;
+  border: 0; border-left: 1px solid #dce7ed; border-radius: 0 7px 7px 0;
+  background: #fff; color: #526c80; font-size: 18px; cursor: pointer;
+}
+.searchable-select .searchable-select-toggle:hover { background: #eef7fb; color: var(--green); }
+.searchable-select .searchable-select-menu {
+  position: absolute; z-index: 30; top: calc(100% - 1px); left: 0; right: 0; max-height: 220px;
+  overflow-y: auto; border: 1px solid var(--green); border-radius: 0 0 8px 8px; background: #fff;
+  box-shadow: 0 8px 18px #123b7026;
+}
+.searchable-select .searchable-select-menu[hidden] { display: none !important; }
+.searchable-select .searchable-select-option {
+  display: block; width: 100%; padding: 10px 13px; border: 0; background: #fff; color: var(--navy);
+  text-align: left; font: inherit; cursor: pointer;
+}
+.searchable-select .searchable-select-option:hover,
+.searchable-select .searchable-select-option[aria-selected="true"] { background: #d9eef6; }
+.searchable-select .searchable-select-option:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+.searchable-select .searchable-select-option small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.searchable-select .searchable-select-empty { padding: 11px 13px; color: var(--muted); font-size: 13px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.nav:focus-visible, .btn:focus-visible, .action:focus-visible, .logout:focus-visible,
+.modal-close:focus-visible, .searchable-select-toggle:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+.nav:focus-visible { position: relative; z-index: 1; outline-color: #80d8f3; }

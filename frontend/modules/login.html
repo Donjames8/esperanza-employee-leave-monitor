@@ -1,0 +1,51 @@
+    <section class="login-screen" id="loginScreen">
+        <div class="login-art">
+            <div class="login-brand">
+                <div class="seal"><img src="/assets/esperanza-school-logo.png" alt="Esperanza Elementary School logo"></div>
+                <div><strong>Employee Leave Monitor</strong><br><small>Esperanza Elementary School</small></div>
+            </div>
+            <div class="login-copy">
+                <div class="eyebrow">EMPLOYEE LEAVE MANAGEMENT</div>
+                <h1>Manage employee leave in one place.</h1>
+                <p>Monitor CTO / DSO, annual leave balances, eligibility, schedules, and transactions.</p>
+            </div>
+            <div class="login-foot">Esperanza Elementary School · Employee Leave Monitoring System</div>
+        </div>
+        <div class="login-side">
+            <form class="login-card" id="loginForm">
+                <div class="eyebrow">STAFF PORTAL</div>
+                <h2>Sign in</h2>
+                <p>Enter your account details to continue.</p>
+                <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" name="email"
+                        type="email" autocomplete="username" required placeholder="name@deped.gov.ph"></div>
+                <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" name="password"
+                        type="password" autocomplete="current-password" required placeholder="Enter your password">
+                </div>
+                <div class="login-error" id="loginError" role="alert" aria-live="assertive" aria-atomic="true"></div><button class="btn primary">Sign in</button>
+                <div class="login-note">Your school administrator manages staff access.</div>
+                <div class="auth-toggle">Need an account? <button type="button" class="action"
+                        onclick="showSignup()">Sign up</button></div>
+            </form>
+            <form class="login-card signup-form" id="signupForm">
+                <div class="eyebrow">PERSONNEL REGISTRATION</div>
+                <h2>Create account</h2>
+                <p>Submit your details. An administrator must enable your account before you can sign in.</p>
+                <div class="field"><label for="signupName">Full name <span class="required-mark">*</span></label><input required
+                        id="signupName" name="name" autocomplete="name" placeholder="Your full name"></div>
+                <div class="field"><label for="signupEmail">Email address <span class="required-mark">*</span></label><input required
+                        id="signupEmail" type="email" name="email" autocomplete="email" placeholder="name@deped.gov.ph"></div>
+                <div class="field"><label for="signupRole">Staff type <span class="required-mark">*</span></label><select id="signupRole" name="role"
+                        required>
+                        <option value="teaching">Teaching</option>
+                        <option value="non-teaching">Non-teaching</option>
+                    </select></div>
+                <div class="field"><label for="signupPassword">Password (5+ characters) <span class="required-mark">*</span></label><input
+                        id="signupPassword" required type="password" minlength="5" name="password" autocomplete="new-password"></div>
+                <div class="field"><label for="signupConfirm">Confirm password <span class="required-mark">*</span></label><input required
+                        id="signupConfirm" type="password" minlength="5" name="confirm" autocomplete="new-password"></div>
+                <div class="login-error" id="signupMessage" role="alert" aria-live="assertive" aria-atomic="true"></div><button class="btn primary">Request account</button>
+                <div class="auth-toggle">Already have an account? <button type="button" class="action"
+                        onclick="showSignin()">Sign in</button></div>
+            </form>
+        </div>
+    </section>

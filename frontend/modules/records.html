@@ -1,0 +1,58 @@
+                <section class="view" id="records">
+                    <div class="heading">
+                        <div>
+                            <div class="eyebrow">ALL DOCUMENTS</div>
+                            <h1>CTO / DSO Records</h1>
+                            <p class="sub">View and manage uploaded CTO / DSO records. Non-teaching balances expire one
+                                year after the start date.</p>
+                        </div><button class="btn primary" onclick="startNewRecord()">＋ &nbsp;Upload CTO /
+                            DSO</button>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead">
+                            <h2>CTO / DSO Registry</h2><span class="badge" id="recordCount">0 records</span>
+                        </div>
+                        <div class="registry-filters" id="recordFilters" hidden>
+                            <div class="registry-filter-field">
+                                <label for="recordEmployeeSearch">Search employee</label>
+                                <input type="search" id="recordEmployeeSearch" placeholder="Type an employee name" autocomplete="off">
+                            </div>
+                            <div class="registry-filter-field">
+                                <label for="recordEmployeeFilter">View records for</label>
+                                <select id="recordEmployeeFilter">
+                                    <option value="">All employees</option>
+                                </select>
+                            </div>
+                            <div class="registry-filter-field registry-sort-field">
+                                <label for="recordSort">Sort by</label>
+                                <select id="recordSort">
+                                    <option value="newest">Newest records</option>
+                                    <option value="oldest">Oldest records</option>
+                                    <option value="employee-asc">Employee name (A–Z)</option>
+                                    <option value="employee-desc">Employee name (Z–A)</option>
+                                    <option value="date-desc">CTO / DSO date (newest)</option>
+                                    <option value="date-asc">CTO / DSO date (oldest)</option>
+                                    <option value="ref-asc">CTO / DSO number (A–Z)</option>
+                                    <option value="ref-desc">CTO / DSO number (Z–A)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="tablewrap">
+                            <table>
+                                <caption class="visually-hidden">CTO / DSO registry</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">EMPLOYEE</th>
+                                        <th scope="col">CTO / DSO NO.</th>
+                                        <th scope="col">CTO / DSO DATE</th>
+                                        <th scope="col">VALIDITY / EXPIRY</th>
+                                        <th scope="col">DAYS AWARDED</th>
+                                        <th scope="col">REMAINING</th>
+                                        <th scope="col">DOCUMENT</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>

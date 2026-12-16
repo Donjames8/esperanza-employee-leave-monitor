@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Environment settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Employee records, uploaded documents, and local database files
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+
+# Generated output and temporary files
+dist/
+build/
+coverage/
+.cache/
+tmp/
+temp/
+*.log
+npm-debug.log*
+
+# Local agent notes and skill bundles
+.agents/
+.unslop-anything/
+skills-lock.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

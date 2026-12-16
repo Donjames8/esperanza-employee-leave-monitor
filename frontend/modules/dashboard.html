@@ -1,0 +1,97 @@
+                <section class="view active" id="dashboard">
+                    <div class="heading">
+                        <div>
+                            <div class="eyebrow">EMPLOYEE LEAVE MONITORING</div>
+                            <h1 id="dashboardTitle">People overview</h1>
+                            <p class="sub" id="dashboardSubtitle">A clear view of leave balances, records, and upcoming schedules.</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-personnel-filter" id="dashboardPersonnelFilter" hidden>
+                        <div>
+                            <label for="dashboardPersonnel">Monitor personnel</label>
+                            <span class="help">Select a staff account to view their leave balances and activity.</span>
+                        </div>
+                        <select id="dashboardPersonnel" aria-label="Select personnel to monitor">
+                            <option value="">All personnel</option>
+                        </select>
+                    </div>
+                    <div class="cards dashboard-primary-metrics">
+                        <div class="card metric-card metric-employees" id="employeeMetric">
+                            <div class="stat-top">Employees <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25"/><path d="M3.5 20v-1.25A4.75 4.75 0 0 1 8.25 14h1.5a4.75 4.75 0 0 1 4.75 4.75V20M16 4.5a3.25 3.25 0 0 1 0 6.5M17 14.25a4.75 4.75 0 0 1 3.5 4.5V20"/></svg></span></div>
+                            <div class="value" id="employeeCount">0</div>
+                            <div class="caption">Personnel in this view</div>
+                        </div>
+                        <div class="card metric-card metric-ctodsos">
+                            <div class="stat-top">CTO / DSO records <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.75h8l4 4v12.5H6a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8 12h8M8 16h5"/></svg></span></div>
+                            <div class="value" id="ctoDsoRecordCount">0</div>
+                            <div class="caption">Total CTO and DSO records</div>
+                        </div>
+                        <div class="card metric-card metric-schedules">
+                            <div class="stat-top">Upcoming schedules <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 14h3M8 17h6"/></svg></span></div>
+                            <div class="value" id="upcomingScheduleCount">0</div>
+                            <div class="caption">Approved future-dated leave</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-supporting-metrics">
+                        <div class="support-metric"><span>Available CTO / DSO balance</span><strong id="totalBalance">0 <span class="unit">days</span></strong></div>
+                        <div class="support-metric"><span>Active records</span><strong id="activeCount">0</strong></div>
+                        <div class="support-metric"><span>Days used</span><strong id="usedTotal">0 <span class="unit">days</span></strong></div>
+                        <div class="support-metric"><span>Documents uploaded</span><strong id="docCount">0</strong></div>
+                    </div>
+                    <div class="panel chart-panel">
+                        <div class="panelhead"><div><h2>Approved leave usage</h2><small id="leaveChartHeading">Days used by leave type, current year.</small></div></div>
+                        <div class="leave-chart" id="leaveTypeChart" aria-hidden="true"></div>
+                        <table class="visually-hidden" id="leaveChartSummary">
+                            <caption>Approved leave usage by type</caption>
+                            <thead><tr><th scope="col">Leave type</th><th scope="col">Days used</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead"><div><h2>Annual leave overview</h2><small id="dashboardLeaveSummary">Current-year entitlement and approved usage.</small></div><button class="action" id="dashboardLeaveMonitoringLink" onclick="showView('leave')">Open Leave Monitoring →</button></div>
+                        <div class="tablewrap"><table><caption class="visually-hidden">Annual leave overview</caption><thead><tr><th scope="col">EMPLOYEE</th><th scope="col">LEAVE TYPE</th><th scope="col">ENTITLEMENT</th><th scope="col">USED</th><th scope="col">SCHEDULED</th><th scope="col">REMAINING</th><th scope="col">ELIGIBILITY / COMPLIANCE</th></tr></thead><tbody id="dashboardLeaveRows"></tbody></table></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead">
+                            <h2>CTO / DSO balance overview</h2><button class="action" id="adminRecordsViewAll" hidden onclick="showView('records')">Manage records
+                                all →</button>
+                        </div>
+                        <div class="tablewrap">
+                            <table>
+                                <caption class="visually-hidden">CTO / DSO balance overview</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">EMPLOYEE</th>
+                                        <th scope="col">CTO / DSO NO.</th>
+                                        <th scope="col">DAYS AWARDED</th>
+                                        <th scope="col">REMAINING</th>
+                                        <th scope="col">VALIDITY</th>
+                                        <th scope="col">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead">
+                            <h2>Recent Usage</h2><div class="dashboard-usage-tools"><label for="dashboardRecentUsageSort">Sort by</label><select id="dashboardRecentUsageSort" class="dashboard-sort-select"><option value="newest">Date: newest first</option><option value="oldest">Date: oldest first</option><option value="employee">Employee A–Z</option><option value="leave-type">Leave type A–Z</option></select><button class="action" id="dashboardUsageViewAll" onclick="showView('leave')">View all →</button></div>
+                        </div>
+                        <div class="tablewrap">
+                            <table>
+                                <caption class="visually-hidden">Recent leave usage</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">DATE RANGE</th>
+                                        <th scope="col">EMPLOYEE</th>
+                                        <th scope="col">LEAVE TYPE / CTO / DSO NO.</th>
+                                        <th scope="col">DAYS</th>
+                                        <th scope="col">RECORD TYPE</th>
+                                        <th scope="col">REASON</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentUsage"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>

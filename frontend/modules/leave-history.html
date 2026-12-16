@@ -1,0 +1,59 @@
+<section class="view" id="leave-history">
+  <div class="heading">
+    <div>
+      <div class="eyebrow">EMPLOYEE LEAVE MONITORING</div>
+      <h1>File a Leave</h1>
+      <p class="sub" id="leaveHistorySubtitle">Submit a leave request and review its status.</p>
+    </div>
+  </div>
+
+  <div class="leave-filterbar history-filterbar" hidden>
+    <div class="field admin-history-filter" id="historyEmployeeFilterField" hidden>
+      <label for="historyEmployeeFilter">Employee</label>
+      <select id="historyEmployeeFilter"><option value="">All employees</option></select>
+    </div>
+    <div class="field">
+      <label for="historyTypeFilter">Leave type</label>
+      <select id="historyTypeFilter"><option value="">All leave types</option></select>
+    </div>
+    <div class="field">
+      <label for="historyYearFilter">Year</label>
+      <input type="number" id="historyYearFilter" min="2000" max="2200" step="1">
+    </div>
+    <div class="field" id="historySortField" hidden>
+      <label for="historySort">Sort transactions</label>
+      <select id="historySort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="employee">Employee A–Z</option><option value="type">Leave type A–Z</option></select>
+    </div>
+  </div>
+
+  <div class="panel leave-request-panel">
+    <div class="panelhead"><div><h2 id="leaveRequestTitle">Submit a leave request</h2><small id="leaveRequestDescription">Enter the leave type and dates you are requesting.</small></div></div>
+    <form id="leaveTransactionForm" class="formgrid leave-form transaction-form">
+      <input type="hidden" name="transactionId">
+      <div class="field transaction-employee-field" id="transactionEmployeeField" hidden><label for="transactionEmployee">Employee *</label><select name="employeeId" id="transactionEmployee"></select></div>
+      <div class="field"><label for="transactionType">Leave type *</label><select required name="leaveTypeId" id="transactionType"></select></div>
+      <div class="field"><label for="transactionStart">Start date *</label><input required type="date" name="startDate" id="transactionStart"></div>
+      <div class="field"><label for="transactionEnd">End date *</label><input required type="date" name="endDate" id="transactionEnd"></div>
+      <div class="field"><label for="transactionDays">Days *</label><input required type="number" name="days" id="transactionDays" min="0.25" step="0.25"></div>
+      <div class="field"><label for="transactionPeriod">Date record *</label><select name="periodType" id="transactionPeriod"><option value="actual">Actual leave taken</option><option value="scheduled">Scheduled leave</option></select></div>
+      <div class="field admin-transaction-field" id="transactionStatusField" hidden><label for="transactionStatus">Status *</label><select name="status" id="transactionStatus"><option value="approved">Approved</option><option value="pending">Pending review</option></select></div>
+      <div class="field wellness-override-field" id="wellnessOverrideField" hidden><label class="checkline" for="wellnessOverride"><input type="checkbox" name="overrideBalance" id="wellnessOverride"> Authorized Wellness Leave balance override</label></div>
+      <div class="field full"><label for="transactionReason">Reason / details</label><input name="reason" id="transactionReason" maxlength="1000" placeholder="Purpose or approval notes"></div>
+      <div class="field full leave-form-actions"><button class="btn primary" id="saveTransactionButton">Record leave</button><button type="button" class="btn secondary" id="resetTransactionButton">Clear</button></div>
+    </form>
+  </div>
+
+  <div class="panel leave-usage-panel">
+    <div class="panelhead"><div><h2>CTO / DSO usage history</h2><small>Review recorded usage, edit an entry, or undo it to restore its days.</small></div><div class="leave-row-actions"><span class="badge" id="usageCount">0 uses</span><button type="button" class="btn primary" onclick="openModal('use')">− Record CTO / DSO Usage</button></div></div>
+    <div class="leave-history-filters"><div><label for="ctoUsageFrom">From</label><input type="date" id="ctoUsageFrom"></div><div><label for="ctoUsageTo">To</label><input type="date" id="ctoUsageTo"></div><div><label for="ctoUsageSort">Sort</label><select id="ctoUsageSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div></div>
+    <div class="tablewrap"><table><caption class="visually-hidden">CTO / DSO usage history</caption><thead><tr><th scope="col">DATE RANGE</th><th scope="col">EMPLOYEE</th><th scope="col">CTO / DSO NO.</th><th scope="col">DAYS USED</th><th scope="col">REASON / DETAILS</th><th scope="col">ACTIONS</th></tr></thead><tbody id="allUsage"></tbody></table></div>
+  </div>
+
+  <div class="panel leave-transaction-panel">
+    <div class="panelhead"><div><h2 id="leaveTransactionTitle">My leave history</h2><small id="leaveTransactionDescription">Review your submitted requests and recorded leave.</small></div><span class="badge" id="leaveTransactionCount">0 transactions</span></div>
+    <div class="leave-history-filters">
+      <div><label for="historyFrom">From</label><input type="date" id="historyFrom"></div><div><label for="historyTo">To</label><input type="date" id="historyTo"></div>
+    </div>
+    <div class="tablewrap"><table class="leave-table"><caption class="visually-hidden">Leave transaction history</caption><thead><tr><th scope="col">EMPLOYEE</th><th scope="col">LEAVE TYPE</th><th scope="col">DATES</th><th scope="col">DAYS</th><th scope="col">RECORD</th><th scope="col">STATUS</th><th scope="col">REASON</th><th scope="col" id="transactionActionHead" hidden>ACTION</th></tr></thead><tbody id="leaveTransactionsRows"></tbody></table></div>
+  </div>
+</section>

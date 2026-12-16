@@ -1,0 +1,48 @@
+                <section class="view" id="users">
+                    <div class="heading">
+                        <div>
+                            <div class="eyebrow">ADMINISTRATION</div>
+                            <h1>User Accounts</h1>
+                            <p class="sub">Create and manage staff access to the shared tracker.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead">
+                            <h2>Create an account</h2>
+                        </div>
+                        <form id="createUserForm" class="formgrid" style="padding:18px 20px">
+                            <div class="field"><label for="newUserName">Full name *</label><input required id="newUserName" name="name"
+                                    placeholder="Staff member name"></div>
+                            <div class="field"><label for="newUserEmail">Email address *</label><input required id="newUserEmail" type="email" name="email"
+                                    placeholder="name@deped.gov.ph"></div>
+                            <div class="field"><label for="newUserRole">Role *</label><select id="newUserRole" name="role">
+                                    <option value="teaching">Teaching</option>
+                                    <option value="non-teaching">Non-teaching</option>
+                                    <option value="admin">Admin</option>
+                                </select></div>
+                            <div class="field"><label for="newUserPassword">Temporary password * (5+ characters)</label><input required
+                                    id="newUserPassword" type="password" minlength="5" name="password"></div>
+                            <div class="field full"><button class="btn primary">Create account</button></div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <div class="panelhead">
+                            <h2>Registered users</h2><span class="badge" id="usersCount">0 accounts</span>
+                        </div>
+                        <div class="tablewrap">
+                            <table>
+                                <caption class="visually-hidden">Registered user accounts</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">NAME</th>
+                                        <th scope="col">EMAIL</th>
+                                        <th scope="col">ROLE</th>
+                                        <th scope="col">STATUS</th>
+                                        <th scope="col">ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
